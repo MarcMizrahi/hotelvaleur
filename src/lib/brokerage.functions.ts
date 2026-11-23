@@ -424,10 +424,12 @@ export const inviteAgent = createServerFn({ method: "POST" })
 
     let tempPassword: string | null = null;
     if (!userId) {
-      tempPassword = `HV-${Math.random().toString(36).slice(2, 8)}${Math.random()
-        .toString(36)
-        .slice(2, 6)
-        .toUpperCase()}!`;
+      {
+        const bytes = new Uint8Array(18);
+        crypto.getRandomValues(bytes);
+        const b64 = btoa(String.fromCharCode(...bytes)).replace(/[+/=]/g, "");
+        tempPassword = `HV-${b64}!`;
+      }
       const { data: created, error } = await supabaseAdmin.auth.admin.createUser({
         email,
         password: tempPassword,

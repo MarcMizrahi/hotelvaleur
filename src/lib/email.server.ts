@@ -23,10 +23,8 @@ export interface EmailSendResult {
 }
 
 export async function sendEmail(payload: EmailPayload): Promise<EmailSendResult> {
-  console.warn(
-    "[email] Lovable Emails not configured yet — email not sent to",
-    payload.to,
-  );
+  void payload;
+  console.warn("[email] Lovable Emails not configured yet — email not sent");
   return {
     ok: false,
     skipped: true,

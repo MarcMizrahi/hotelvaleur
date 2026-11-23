@@ -24,8 +24,8 @@ export function AgentContactForm({
     company: string | null;
     phone: string | null;
     bio: string | null;
-    is_active: boolean;
-    is_public: boolean;
+    is_active?: false;
+    is_public?: false;
   }) => void;
 }) {
   const [company, setCompany] = useState(agent.company ?? "");
@@ -44,8 +44,8 @@ export function AgentContactForm({
           company: company.trim() || null,
           phone: phone.trim() || null,
           bio: bio.trim() || null,
-          is_active: isActive,
-          is_public: isPublic,
+          ...(isActive ? {} : { is_active: false as const }),
+          ...(isPublic ? {} : { is_public: false as const }),
         });
       }}
     >
@@ -108,6 +108,7 @@ export function AgentContactForm({
           <input
             type="checkbox"
             checked={isActive}
+            disabled={!agent.is_active}
             onChange={(e) => setIsActive(e.target.checked)}
           />
           Disponible pour recevoir de nouveaux dossiers
@@ -116,11 +117,16 @@ export function AgentContactForm({
           <input
             type="checkbox"
             checked={isPublic}
+            disabled={!agent.is_public}
             onChange={(e) => setIsPublic(e.target.checked)}
           />
           Afficher ma fiche sur l'annuaire public (sans email ni téléphone)
         </label>
       </div>
+
+      <p className="text-xs text-muted-foreground">
+        Une fois désactivées, ces options ne peuvent être réactivées que par l'équipe HotelValeur.
+      </p>
 
       <p className="text-xs text-muted-foreground">
         Zones couvertes : {agent.regions.length ? agent.regions.join(", ") : "—"} (modifiables

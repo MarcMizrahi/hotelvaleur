@@ -94,8 +94,9 @@ export const updateAgentContact = createServerFn({ method: "POST" })
         phone: z.string().max(40).nullable().optional(),
         bio: z.string().max(2000).nullable().optional(),
         company: z.string().max(160).nullable().optional(),
-        is_active: z.boolean().optional(),
-        is_public: z.boolean().optional(),
+        // Les agents peuvent seulement se retirer (désactiver) ; la réactivation est réservée à l'admin.
+        is_active: z.literal(false).optional(),
+        is_public: z.literal(false).optional(),
       })
       .parse(d),
   )
